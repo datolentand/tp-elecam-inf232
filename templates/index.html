@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ELECAM-Stats | Inscription</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 50px auto; padding: 20px; }
+        input, select { width: 100%; padding: 8px; margin: 5px 0 15px 0; }
+        button { background: #28a745; color: white; padding: 10px; border: none; width: 100%; }
+        h1 { color: #007bff; }
+    </style>
+</head>
+<body>
+    <h1>ELECAM-Stats : Inscription Électorale</h1>
+    <form action="/inscrire" method="POST">
+        <label>Nom complet :</label>
+        <input type="text" name="nom" required>
+
+        <label>Âge :</label>
+        <input type="number" name="age" min="18" max="120" required>
+
+        <label>Quartier :</label>
+        <input type="text" name="quartier" required>
+
+        <label>Sexe :</label>
+        <select name="sexe" required>
+            <option value="Homme">Homme</option>
+            <option value="Femme">Femme</option>
+        </select>
+
+        <label>Avez-vous déjà voté?</label>
+        <select name="a_vote" required>
+            <option value="Oui">Oui</option>
+            <option value="Non">Non</option>
+        </select>
+
+        <button type="submit">S'inscrire</button>
+    </form>
+    <br><a href="/dashboard">Voir les statistiques</a>
+</body>
+</html>

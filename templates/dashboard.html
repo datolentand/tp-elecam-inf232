@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ELECAM-Stats | Dashboard</title>
+    <style>
+        body { font-family: Arial; max-width: 900px; margin: 30px auto; padding: 20px; }
+     .stat { background: #f8f9fa; padding: 15px; margin: 10px 0; border-left: 5px solid #007bff; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #007bff; color: white; }
+        h1, h2 { color: #007bff; }
+    </style>
+</head>
+<body>
+    <h1>Dashboard - Analyse Descriptive</h1>
+    <a href="/">← Nouvelle inscription</a>
+    <div class="stat"><b>Total inscrits :</b> {{ total }}</div>
+    <div class="stat"><b>Moyenne d'âge :</b> {{ moyenne_age }} ans</div>
+    <div class="stat"><b>Répartition Sexe :</b> {{ repartition_sexe }}</div>
+    <div class="stat"><b>Déjà voté :</b> {{ repartition_vote }}</div>
+    <h2>Top 5 Quartiers</h2>
+    <table>
+        <tr><th>Quartier</th><th>Nombre d'inscrits</th></tr>
+        {% for q in top_quartiers %}
+        <tr><td>{{ q[0] }}</td><td>{{ q[1] }}</td></tr>
+        {% endfor %}
+    </table>
+    <h2>Données brutes</h2>
+    <table>
+        <tr><th>ID</th><th>Nom</th><th>Âge</th><th>Quartier</th><th>Sexe</th><th>A voté</th></tr>
+        {% for i in inscrits %}
+        <tr>
+            <td>{{ i[0] }}</td><td>{{ i[1] }}</td><td>{{ i[2] }}</td>
+            <td>{{ i[3] }}</td><td>{{ i[4] }}</td><td>{{ i[5] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
